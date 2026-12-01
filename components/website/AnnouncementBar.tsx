@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { getActiveSale, PROMO } from "@/lib/website/promo";
 import {
   GOOGLE_MAPS_URL,
   STORE_ADDRESS,
@@ -13,7 +15,25 @@ import {
  * short address and no "Visit our store", so it stays on one row on a
  * phone (the full line wraps to two at 375px).
  */
-export function AnnouncementBar() {
+export async function AnnouncementBar() {
+  const sale = await getActiveSale();
+  if (sale) {
+    return (
+      <div className="bg-bark text-parchment px-4 py-2 text-center">
+        <p className="u-caps">
+          <span className="hidden sm:inline">{PROMO.name} · </span>
+          {sale.headline}
+          <span className="hidden sm:inline">{sale.flat ? " on everything" : ""}</span>
+          <span className="hidden sm:inline"> · {PROMO.endsLabel}</span>
+          {" · "}
+          <Link href={sale.shopHref} className="underline underline-offset-2">
+            Shop now
+          </Link>
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-bark text-parchment px-4 py-2 text-center">
       <p className="u-caps">

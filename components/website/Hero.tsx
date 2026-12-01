@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { ResponsiveSlotImage } from "./ResponsiveSlotImage";
 import type { HomepageImage } from "@/lib/website/homepage-content";
+import { PROMO, type SaleSummary } from "@/lib/website/promo";
 
 /**
  * Pure image opening frame — no copy, no scrim, no CTA.
@@ -11,7 +13,7 @@ import type { HomepageImage } from "@/lib/website/homepage-content";
  * this is also where a `<video>` element would go — no video asset exists
  * yet, so this stays a photo for now.
  */
-export function Hero({ image }: { image: HomepageImage }) {
+export function Hero({ image, sale = null }: { image: HomepageImage; sale?: SaleSummary | null }) {
   return (
     <section aria-label="Kudmayi" className="relative">
       <h1 className="sr-only">Kudmayi — Crafted for the Occasion</h1>
@@ -44,6 +46,44 @@ export function Hero({ image }: { image: HomepageImage }) {
            */
           className="absolute inset-0 h-full w-full object-cover lg:object-[50%_10%]"
         />
+
+        {sale && (
+          <>
+            {/*
+             * Sale overlay: live text in the site's own fonts on top of the
+             * untouched photo, so it stays sharp and correctly placed at every
+             * screen size. A very soft shade only where the text sits.
+             */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/10 to-transparent sm:bg-gradient-to-r sm:from-espresso/65 sm:via-espresso/25 sm:via-40% sm:to-transparent sm:to-70%"
+            />
+            <div className="text-parchment absolute inset-x-6 bottom-10 sm:inset-x-auto sm:bottom-auto sm:left-[7%] sm:top-[56%] sm:max-w-[40rem] sm:-translate-y-1/2 lg:top-[60svh]">
+              <p className="u-caps text-sand tracking-[0.3em]">{PROMO.name}</p>
+              <p className="font-display mt-5 text-[3.25rem] leading-[0.95] tracking-[-0.01em] whitespace-nowrap sm:text-7xl lg:text-[5.75rem]">
+                {sale.headline}
+              </p>
+              <p className="font-display mt-4 text-lg opacity-90 sm:text-2xl">
+                Every piece. {PROMO.endsLabel}.
+              </p>
+              <div className="bg-brass mt-7 h-px w-12" aria-hidden="true" />
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href={sale.shopHref}
+                  className="u-caps bg-parchment text-espresso px-7 py-4"
+                >
+                  Shop the sale
+                </Link>
+                <Link
+                  href="/visit"
+                  className="u-caps border-parchment/80 border px-7 py-4"
+                >
+                  Book a store visit
+                </Link>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

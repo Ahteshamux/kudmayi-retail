@@ -5,7 +5,9 @@ import { CommerceProviders } from "@/components/website/CommerceProviders";
 import { Footer } from "@/components/website/Footer";
 import { HeaderScrollBoundary } from "@/components/website/HeaderScrollBoundary";
 import { SiteHeader } from "@/components/website/SiteHeader";
+import { SalePopup } from "@/components/website/SalePopup";
 import { WhatsAppButton } from "@/components/website/WhatsAppButton";
+import { getActiveSale, PROMO } from "@/lib/website/promo";
 import {
   JsonLd,
   organizationJsonLd,
@@ -39,9 +41,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function WebsiteLayout({
+export default async function WebsiteLayout({
   children,
 }: LayoutProps<"/">) {
+  const sale = await getActiveSale();
   return (
     <CommerceProviders>
       <GoogleTagManager gtmId={GTM_ID} />
@@ -56,6 +59,16 @@ export default function WebsiteLayout({
 
       <Footer />
       <WhatsAppButton />
+      {sale && (
+        <SalePopup
+          name={PROMO.name}
+          headline={sale.headline}
+          subline={sale.flat ? "On every piece in the shop" : "On selected wedding pieces"}
+          endsLabel={PROMO.endsLabel}
+          shopHref={sale.shopHref}
+          whatsAppMessage={PROMO.whatsAppMessage}
+        />
+      )}
     </CommerceProviders>
   );
 }

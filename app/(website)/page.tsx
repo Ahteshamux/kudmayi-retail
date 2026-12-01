@@ -9,6 +9,7 @@ import { PrinceCoatSection } from "@/components/website/PrinceCoatSection";
 import { SignatureSherwani } from "@/components/website/SignatureSherwani";
 import { SITE_URL } from "@/lib/website/constants";
 import { getAllHomepageImages, getAllHomepageText } from "@/lib/website/homepage-content";
+import { getActiveSale } from "@/lib/website/promo";
 import type { Metadata } from "next";
 
 /**
@@ -24,14 +25,15 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [images, text] = await Promise.all([
+  const [images, text, sale] = await Promise.all([
     getAllHomepageImages(),
     getAllHomepageText(),
+    getActiveSale(),
   ]);
 
   return (
     <>
-      <Hero image={images.hero} />
+      <Hero image={images.hero} sale={sale} />
       <CategorySection images={images} />
       <FeaturedCollection />
       <EditorialCampaign
